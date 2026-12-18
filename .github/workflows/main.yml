@@ -4,7 +4,19 @@ jobs:
   check:
     runs-on: ubuntu-26.04
     steps:
-      - name: Checkout
+      – name: Checkout
         uses: actions/checkout@v7
-      - name: List Files
-        run: ls -la
+      – name: Setup mise
+        uses: jdx/mise-action@v5
+        with: 
+          install: true
+      – name: Setup
+        run: mise run setup
+      – name: Lint
+        run: mise run lint
+      – name: Test
+        run: mise run test
+
+
+
+
