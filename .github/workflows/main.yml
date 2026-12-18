@@ -3,6 +3,8 @@ on: push
 jobs:
   check:
     runs-on: ubuntu-26.04
+    env:
+      MISE_DISABLE_TOOLS: jactionlint
     steps:
       - name: Checkout
         uses: actions/checkout@v7
