@@ -17,18 +17,18 @@ jobs:
       - run: mise run lint
 
   test:
-  runs-on: ubuntu-26.04
-  env:
-    MISE_DISABLE_TOOLS: jactionlint
-  steps:
-    - uses: actions/checkout@v7.0.1
-    - uses: jdx/mise-action@v5.6.2
-    - run: mise run setup
-    - run: mise run test
+    runs-on: ubuntu-26.04
+    env:
+      MISE_DISABLE_TOOLS: jactionlint
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.6.2
+      - run: mise run setup
+      - run: mise run test
 
   verify:
     name: CI result
     needs: [lint, test]
     runs-on: ubuntu-26.04
     steps:
-      - run: "All checks passed"
+      - run: echo "All checks passed"
