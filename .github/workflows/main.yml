@@ -41,12 +41,11 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.2
       - run: mise run setup
-      - parallel:
-          - name: Test
-            id: tests
-            background: true
-            run: mise run test
-          - name: Lint
-            run: mise run lint
-          - name: Wait for tests
-            wait: tests
+      - name: Test
+        id: tests
+        background: true
+        run: mise run test
+      - name: Lint
+        run: mise run lint
+      - name: Wait for tests
+        wait: tests
