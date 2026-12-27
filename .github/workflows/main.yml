@@ -17,6 +17,12 @@ jobs:
         run: |
           printf '%s\n' "$CHECK_LABEL"
           printf '%s\n' "$GITHUB_WORKFLOW"
+      - name: Show step value
+        env:
+          CHECK_LABEL: local-step
+        run: printf '%s\n' "$CHECK_LABEL"
+      - name: Show workflow value again
+        run: printf '%s\n' "$CHECK_LABEL"
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.2
       - run: mise run setup
