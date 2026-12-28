@@ -26,6 +26,10 @@ jobs:
       - name: Manual run information
         if: ${{ github.event_name == 'workflow_dispatch' }}
         run: echo 'This step was requested manually'
+      - name: Show repository variable
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+        run: printf '%s\n' "$LABEL"
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.6.2
       - run: mise run setup
