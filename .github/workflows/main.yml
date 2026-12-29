@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
 env:
   CHECK_LABEL: training
+permissions:
+  contents: read
 jobs:
   lint:
     runs-on: ubuntu-26.04
